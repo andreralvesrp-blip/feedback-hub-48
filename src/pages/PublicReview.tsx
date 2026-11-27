@@ -137,7 +137,7 @@ const PublicReview = () => {
       _comment: null,
       _name: null,
       _whatsapp: null,
-      _wants_google_review: value === "loved",
+      _wants_google_review: false,
       _redirected_to_google: false,
     });
     if (error) return null;
@@ -164,7 +164,7 @@ const PublicReview = () => {
   const handleExperience = (value: ExperienceRating) => {
     if (experienceAdvanceTimer.current) window.clearTimeout(experienceAdvanceTimer.current);
     setExperienceRating(value);
-    setWantsGoogle(value === "loved");
+    setWantsGoogle(false);
     void createInitialResponse(value);
     experienceAdvanceTimer.current = window.setTimeout(() => {
       setStep(value === "loved" ? "thanks" : "private");
@@ -217,6 +217,7 @@ const PublicReview = () => {
         toast.error(error.message || "Não foi possível registrar sua escolha.");
         return;
       }
+      setWantsGoogle(true);
       finishTab?.(true);
     }
     setStep("done");
